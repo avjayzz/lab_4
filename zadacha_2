@@ -1,0 +1,36 @@
+from pathlib import Path
+import shutil
+import sys
+import tempfile
+
+
+def unarchive_file(path_to_file: Path, destination_path: Path) -> None:
+    shutil.unpack_archive(path_to_file, destination_path)
+
+
+def get_archive_path() -> Path:
+    archive_path = Path(input("Enter archive path: ").strip())
+
+    if not archive_path.exists() or not archive_path.is_file():
+        sys.exit("Your file must exist")
+
+    return archive_path
+
+
+def get_size_of_directory(target_dir: Path) -> int:
+    final_sum = 0
+    for item in target_dir.rglob("*"):
+        if item.is_file():
+            final_sum += item.stat().st_size
+    return final_sum
+
+
+if __name__ == "__main__":
+    archive_path = get_archive_path()
+
+    with tempfile.TemporaryDirectory() as tmp_dir:
+        destination_path = Path(tmp_dir)
+        unarchive_file(archive_path, destination_path)
+        total_size = get_size_of_directory(destination_path)
+
+    print(f"Total size of the extracted files is {total_size} bytes")
