@@ -1,0 +1,21 @@
+from random import randint
+import logging
+
+def log_config():
+    logging.basicConfig(level=logging.INFO, format='%(asctime)s - %(name)s - %(levelname)s - %(message)s')
+
+def init_main():
+    digits = [randint(-100, 100) for i in range(10)]
+
+    for x in digits:
+        try:
+            if 42 // x:
+                logging.info(f"42 divides by {x} without remainder")
+            else:
+                logging.warning(f"42 does not divide by {x}")
+        except ZeroDivisionError:
+            logging.warning(f"42 divided by 0")
+            
+if __name__ == "__main__":
+    log_config()
+    init_main()
